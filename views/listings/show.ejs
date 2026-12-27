@@ -12,7 +12,7 @@
   <div class="card col-12 col-md-6 offset-md-3 show-card listing-card">
     <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image" />
     <div class="card-body mt-2">
-      <p class="card-text">Owned by <i><%= listing.owner.username %></i></p>
+      <p class="card-text">Owned by <i><%= listing.owner ? listing.owner.username : "Unknown" %></i></p>
       <p class="card-text"><%= listing.description %></p>
       <p class="card-text">&#8377; <%= listing.price.toLocaleString("en-IN") %></p>
       <p class="card-text"><%= listing.location %></p>
@@ -20,7 +20,7 @@
     </div>
   </div>
 
-  <% if (currUser && listing.owner._id.equals(currUser._id)) { %>
+  <% if (currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
     <div class="btns col-12 col-md-6 offset-md-3 mb-3">
       <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark edit-btn me-3">Edit</a>
       <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
@@ -29,12 +29,12 @@
     </div>
   <% } %>
 
-<% if (currUser && !listing.owner._id.equals(currUser._id)) { %>
+ <% if (currUser && listing.owner && !listing.owner._id.equals(currUser._id)) { %>
   <div class="col-8 offset-3 mt-4 mb-4">
     <div class="card shadow-sm border rounded-4 p-4">
       <h4 class="mb-3">Book This Place</h4>
 
-      <% if (bookedRanges && bookedRanges.length > 0) { %>
+       <% if (typeof bookedRanges !== "undefined" && bookedRanges.length > 0) { %>
         <div class="alert alert-warning py-2 px-3 mb-3">
           <b>Already Booked Dates:</b>
           <ul class="mb-0 mt-1">
@@ -120,7 +120,7 @@
             <input type="radio" id="star1" name="review[rating]" value="1" />
             <label for="star1" title="1 star">&#9733;</label>
           </div>
-          <div class="invalid-feedback d-block" id="rating-error" style="display: none !important;">
+          <div class="invalid-feedback " id="rating-error" >
             Please select a star rating.
           </div>
         </div>

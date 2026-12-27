@@ -4,7 +4,7 @@ const initData = require("./data.js");
 const Listing = require("../models/listing.js");
 const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
 
-const MONGO_URL = process.env.MONGO_URL;
+const MONGO_URL = process.env.ATLASDB_URL;
 const geocodingClient = mbxGeocoding({ accessToken: process.env.MAP_TOKEN });
 
 main()
