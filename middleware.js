@@ -25,6 +25,10 @@ module.exports.isOwner = async (req, res, next) => {
   if (!listing.owner.equals(res.locals.currUser._id)) {
     req.flash("error", "You are not the owner of this listing");
     return res.redirect(`/listings/${id}`);
+  if (!listing) {
+  req.flash("error", "Listing not found!");
+  return res.redirect("/listings");
+}
   }
   next();
 };
@@ -55,6 +59,10 @@ module.exports.isReviewAuthor = async (req, res, next) => {
   if (!review.author.equals(res.locals.currUser._id)) {
     req.flash("error", "You are not the author of this review");
     return res.redirect(`/listings/${id}`);
+  if (!listing) {
+  req.flash("error", "Listing not found!");
+  return res.redirect("/listings");
+}  
   }
   next();
 };
